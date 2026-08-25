@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-void: #030303;
+    --surface: #141313;
+    --surface-dim: #0e0e0e;
+    --surface-container: #201f1f;
+    --surface-high: #2a2a2a;
+    --primary: #ffb77f;
+    --primary-container: #ff8a00;
+    --secondary: #ffb688;
+    --tertiary: #ffb871;
+    --outline: #a58c7b;
+    --outline-dim: rgba(255, 138, 0, 0.18);
+    --error: #ffb4ab;
+  }
+
+  body {
+    background-color: #030303;
+    color: #e5e2e1;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* Custom typography classes matching spec */
+  .font-mono-label {
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.12em;
+  }
+
+  .font-space {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Futuristic Scanline and Grid Effects */
+.hud-grid-bg {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 138, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 138, 0, 0.03) 1px, transparent 1px);
+}
+
+.crt-scanlines {
+  position: relative;
+}
+
+.crt-scanlines::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 40;
+  background-size: 100% 3px, 6px 100%;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.hud-vignette {
+  background: radial-gradient(circle at 50% 50%, transparent 60%, rgba(3, 3, 3, 0.85) 100%);
+}
+
+.core-pulse {
+  animation: core-pulse-ring 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes core-pulse-ring {
+  0% { transform: scale(0.96); opacity: 0.45; box-shadow: 0 0 0 0 rgba(255, 138, 0, 0.25); }
+  50% { transform: scale(1.05); opacity: 0.85; box-shadow: 0 0 45px 15px rgba(255, 138, 0, 0.15); }
+  100% { transform: scale(0.96); opacity: 0.45; box-shadow: 0 0 0 0 rgba(255, 138, 0, 0.25); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 32s linear infinite;
+}
+
+.typewriter-cursor::after {
+  content: "█";
+  display: inline-block;
+  color: #ff8a00;
+  margin-left: 4px;
+  animation: blink-caret 0.8s step-end infinite;
+}
+
+@keyframes blink-caret {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Audio Visualizer Bar Bounce */
+.audio-bar-anim {
+  animation: audio-bounce 0.8s infinite alternate ease-in-out;
+}
+
+@keyframes audio-bounce {
+  0% { transform: scaleY(0.2); }
+  100% { transform: scaleY(1); }
+}
+
+/* Custom HUD Corner Brackets */
+.hud-corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  border-color: rgba(255, 138, 0, 0.45);
+}
+
+.hud-tl { top: 20px; left: 20px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.hud-tr { top: 20px; right: 20px; border-top: 1.5px solid; border-right: 1.5px solid; }
+.hud-bl { bottom: 20px; left: 20px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.hud-br { bottom: 20px; right: 20px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+/* Custom Glow */
+.text-amber-glow {
+  text-shadow: 0 0 12px rgba(255, 138, 0, 0.45), 0 0 24px rgba(255, 138, 0, 0.2);
+}
+
+.box-amber-glow {
+  box-shadow: 0 0 30px rgba(255, 138, 0, 0.15);
+}
+
+/* Custom Scrollbar for HUD panels */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0e0e;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 138, 0, 0.3);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 138, 0, 0.6);
+}
+
